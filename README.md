@@ -142,16 +142,6 @@ React + Vite + TypeScript, tự động làm mới (polling) để theo dõi tr�
 - **Jobs**: vòng đời từng lần chạy với badge trạng thái, lọc theo task, bấm vào để xem chi tiết.
 - **Runs**: lịch sử chạy (worker, thời lượng, HTTP status/body, lỗi), mở rộng từng dòng.
 
-Cải tiến polling & fetch API:
-
-- Polling **tạm dừng khi tab ẩn** (`visibilitychange`), tự chạy lại khi quay lại tab.
-- Mở nhiều tab browser: **chỉ 1 tab fetch**, các tab còn lại nhận data qua `BroadcastChannel` (leader election bằng `localStorage`) — giảm mạnh request/log khi mở nhiều tab.
-- **Backoff** khi API lỗi liên tục (khoảng cách polling tăng dần, giới hạn 8×), tự reset khi thành công.
-- Request có **timeout** (mặc định 10s) + **abort** khi hủy/unmount/reload — không bao giờ chồng request.
-- **Retry tự động** (2 lần, exponential backoff) chỉ cho GET; POST/DELETE không retry để tránh thao tác trùng.
-- Lỗi có cấu trúc (`ApiError` với status + body), hiển thị rõ "API lỗi / đang thử lại".
-- Base URL cấu hình được qua `VITE_API_BASE_URL` (xem `web/.env.example`), mặc định dùng Vite proxy / nginx.
-
 ### Chạy dev (Vite proxy `/api` → `http://localhost:8080`)
 
 ```bash
