@@ -1,0 +1,23 @@
+[
+  {
+    "name": "daily-report",
+    "schedule": "0 9 * * *",
+    "method": "POST",
+    "url": "https://httpbin.org/post",
+    "headers": { "Content-Type": "application/json" },
+    "payload": "{\"type\":\"report\"}",
+    "priority": "high",
+    "maxRetries": 3
+  },
+  {
+    "name": "health-check",
+    "schedule": "@every 5m",
+    "method": "GET",
+    "url": "https://httpbin.org/status/200"
+  },
+  {
+    "name": "sample-log",
+    "schedule": "@every 1m",
+    "payload": "{\"msg\":\"hello\"}"
+  }
+]

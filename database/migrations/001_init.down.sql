@@ -1,0 +1,4 @@
+-- 001: Drop all tables
+DROP TABLE IF EXISTS runs;
+DROP TABLE IF EXISTS jobs;
+DROP TABLE IF EXISTS tasks;
